@@ -1,0 +1,235 @@
+/* Global Root Style */
+.root-container {
+    background-color: #202124;
+}
+
+/* --- Toolbar --- */
+.toolbar-container {
+    flex-direction: row;
+    height: 50px;
+    background-color: #292a2d;
+    align-items: center;
+    padding-left: 15px;
+    padding-right: 15px;
+    border-bottom-width: 1px;
+    border-bottom-color: #3c4043;
+}
+
+.toolbar-left, .toolbar-center, .toolbar-right {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.toolbar-center { justify-content: center; }
+.toolbar-right { justify-content: flex-end; }
+
+#YearMonthLabel {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: #e8eaed;
+    margin: 0 15px;
+    -unity-text-align: middle-center;
+}
+
+/* Stylish Buttons in Toolbar */
+Button {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: #5f6368;
+    border-radius: 4px;
+    color: #bdc1c6;
+    padding: 6px 12px;
+    margin: 0 2px;
+}
+
+Button:hover {
+    background-color: #3c4043;
+    color: #ffffff;
+}
+
+Button:active {
+    background-color: #5f6368;
+}
+
+/* --- Split View --- */
+.pane-left {
+    background-color: #202124;
+    padding: 20px;
+    border-right-width: 1px;
+    border-right-color: #3c4043;
+}
+
+.pane-right {
+    background-color: #202124;  /* Match left for seamless look, or lighter for "paper" feel */
+    padding: 25px 40px;
+}
+
+/* --- Calendar --- */
+.week-header {
+    flex-direction: row;
+    height: 30px;
+    margin-bottom: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: #3c4043;
+}
+
+.week-day-label {
+    width: 14.28%;
+    -unity-text-align: middle-center;
+    color: #9aa0a6;
+    font-size: 12px;
+}
+
+.days-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.calendar-day-btn {
+    width: 14.28%;
+    height: 48px; /* Taller touch target */
+    margin: 0;
+    border-width: 0;
+    border-radius: 8px; /* Soft rounding */
+    background-color: transparent;
+    color: #e8eaed;
+    -unity-text-align: middle-center;
+    font-size: 14px;
+    transition-duration: 0.1s; /* Smooth hover (VisualElements 2021+) */
+}
+
+.calendar-day-btn:hover {
+    background-color: #3c4043;
+}
+
+.calendar-day-btn.empty-day {
+    cursor: default;
+}
+.calendar-day-btn.empty-day:hover {
+    background-color: transparent;
+}
+
+/* "Today" Indicator - Subtle ring or distinctive color */
+.calendar-day-btn.today {
+    border-width: 1px;
+    border-color: #8ab4f8; /* Google Blue-ish */
+    color: #8ab4f8;
+}
+
+/* "Selected" - Solid fill */
+.calendar-day-btn.selected {
+    background-color: #8ab4f8;
+    color: #202124;
+    -unity-font-style: bold;
+}
+.calendar-day-btn.selected:hover {
+    background-color: #a6c8ff;
+}
+
+/* "Has Entry" - Dot indicator (simulated with underline or color) */
+.calendar-day-btn.has-entry {
+    color: #fdd663; /* Yellow-ish accent for existing diaries */
+    -unity-font-style: bold;
+}
+/* If selected AND has entry */
+.calendar-day-btn.selected.has-entry {
+    color: #202124; /* Keep text dark on bright selection */
+    background-color: #fdd663; /* Use yellow bg for selection if it has entry? Or keep blue? */
+    /* Let's prioritize Selection Blue, but maybe add a border? */
+    background-color: #8ab4f8;
+    border-bottom-width: 3px;
+    border-bottom-color: #fdd663;
+}
+
+
+/* --- Editor Area --- */
+.editor-date-header {
+    font-size: 32px;
+    -unity-font-style: bold;
+    color: #e8eaed;
+    margin-bottom: 20px;
+    border-bottom-width: 0; /* Remove divider for cleaner look */
+    padding-bottom: 10px;
+    opacity: 0.9;
+}
+
+/* Make InputFields look like plain text, no borders */
+.editor-title > .unity-text-field__input {
+    background-color: transparent;
+    border-width: 0;
+    border-bottom-width: 2px; /* Distinct line for Title */
+    border-bottom-color: #5f6368;
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: #ffffff;
+    padding: 5px 0;
+    margin-bottom: 10px;
+}
+.editor-title > .unity-text-field__input:focus {
+    border-bottom-color: #8ab4f8; /* Highlight on focus */
+}
+
+.editor-title {
+    margin-bottom: 20px;
+}
+
+.editor-content {
+    flex-grow: 1;
+}
+
+.editor-content > .unity-text-field__input {
+    background-color: #252629; /* Distinct background */
+    border-width: 1px;
+    border-color: #3c4043;
+    border-radius: 8px; /* Rounded card look */
+    font-size: 16px;
+    color: #e8eaed;
+    -unity-text-align: upper-left;
+    padding: 15px; /* Comfortable padding */
+    white-space: normal;
+    line-height: 1.5;
+}
+
+.editor-content > .unity-text-field__input:focus {
+    border-color: #5f6368;
+    background-color: #28292c;
+}
+
+.editor-scroll {
+    flex-grow: 1;
+}
+
+/* --- Settings Overlay --- */
+.settings-overlay {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6); /* Glassy dim */
+    backdrop-filter: blur(5px); /* Only works in some contexts, harmless if not */
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-panel {
+    width: 320px;
+    background-color: #292a2d;
+    border-radius: 12px;
+    padding: 24px;
+    border-width: 1px;
+    border-color: #5f6368;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Shadow simulation if supported */
+}
+
+.settings-header {
+    font-size: 20px;
+    color: #e8eaed;
+    margin-bottom: 24px;
+    -unity-text-align: middle-center;
+}
+
+.settings-label {
+    color: #9aa0a6;
+    font-size: 12px;
+    margin-bottom: 4px;
+}

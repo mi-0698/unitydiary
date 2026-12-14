@@ -1,0 +1,59 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="RootElement" style="flex-grow: 1;">
+        <!-- Toolbar -->
+        <ui:VisualElement name="Toolbar" class="toolbar-container">
+            <ui:VisualElement class="toolbar-left">
+                <ui:Button name="PrevMonthBtn" text="&lt;" />
+                <ui:Label name="YearMonthLabel" text="2026 / 01" />
+                <ui:Button name="NextMonthBtn" text="&gt;" />
+            </ui:VisualElement>
+            <ui:VisualElement class="toolbar-center">
+                <ui:Button name="JumpTodayBtn" text="Today" />
+            </ui:VisualElement>
+            <ui:VisualElement class="toolbar-right">
+                <ui:Button name="SettingsBtn" text="Settings" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Main Content -->
+        <ui:TwoPaneSplitView fixed-pane-initial-dimension="300">
+            <!-- Left: Calendar -->
+            <ui:VisualElement name="CalendarContainer" class="pane-left">
+                <ui:VisualElement name="WeekHeader" class="week-header">
+                    <ui:Label text="Sun" class="week-day-label" />
+                    <ui:Label text="Mon" class="week-day-label" />
+                    <ui:Label text="Tue" class="week-day-label" />
+                    <ui:Label text="Wed" class="week-day-label" />
+                    <ui:Label text="Thu" class="week-day-label" />
+                    <ui:Label text="Fri" class="week-day-label" />
+                    <ui:Label text="Sat" class="week-day-label" />
+                </ui:VisualElement>
+                <ui:VisualElement name="DaysGrid" class="days-grid" />
+            </ui:VisualElement>
+
+            <!-- Right: Editor -->
+            <ui:VisualElement name="EditorContainer" class="pane-right">
+                <ui:Label name="SelectedDateLabel" text="2026-01-17" class="editor-date-header" />
+                <ui:TextField name="TitleField" placeholder-text="Title" class="editor-title" />
+                <ui:ScrollView name="TextEditorScroll" class="editor-scroll">
+                    <ui:TextField name="ContentField" placeholder-text="Write your diary here..." multiline="true" class="editor-content" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:TwoPaneSplitView>
+
+        <!-- Settings Overlay -->
+        <ui:VisualElement name="SettingsOverlay" class="settings-overlay" style="display: none;">
+            <ui:VisualElement class="settings-panel">
+                <ui:Label text="Settings" class="settings-header" />
+                
+                <ui:Label text="Font Size" class="settings-label" />
+                <ui:SliderInt name="FontSizeSlider" low-value="10" high-value="24" value="14" show-input-field="true" />
+                
+                <ui:Label text="Theme Color" class="settings-label" />
+                <uie:ColorField name="ThemeColorField" />
+                
+                <ui:Button name="CloseSettingsBtn" text="Close" style="margin-top: 20px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
