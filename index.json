@@ -1,0 +1,29 @@
+{
+  "name": "UnityDiary",
+  "id": "com.mi-0698.unitydiary",
+  "url": "https://mi-0698.github.io/unitydiary/index.json",
+  "author": "mi00",
+  "packages": {
+    "com.mi-0698.unitydiary": {
+      "versions": {
+        "1.0.0": {
+          "name": "com.mi-0698.unitydiary",
+          "version": "1.0.0",
+          "displayName": "UnityDiary",
+          "description": "",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/unitydiary/releases/download/v1.0.0/com.mi-0698.unitydiary-1.0.0.zip",
+          "zipSHA256": "6554e4f3d3d5ca92b2c176cddfceca72759a021b93ea2200899c3525b2dd9d38"
+        }
+      }
+    }
+  }
+}
