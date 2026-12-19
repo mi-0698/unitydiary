@@ -1,6 +1,6 @@
 # UnityDiary
 
-Unity / VRChat tool package.
+Unity内で日記が書けます
 
 ## Package Info
 - **Package Name**: `com.mi-0698.unitydiary`
